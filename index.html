@@ -157,6 +157,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .row span.v{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== floating WhatsApp ===== */
+.wa-fab{position:fixed;z-index:50;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:10px;height:58px;padding:0 18px 0 16px;border-radius:999px;background:#25D366;color:#fff;
+  text-decoration:none;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.wa-fab svg{width:28px;height:28px;flex:none}
+.wa-fab:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(37,211,102,.45)}
+.wa-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:wapulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes wapulse{70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media (max-width:560px){.wa-fab{width:58px;padding:0;justify-content:center}.wa-fab span{display:none}}
+/* ===== enquiry form ===== */
+.enq{margin-top:28px;background:rgba(255,255,255,.03);border:1px solid #23405F;border-radius:16px;padding:28px}
+.enq h3{font-size:22px;color:var(--hero-fg);margin:0 0 4px}
+.enq .sub{color:var(--hero-muted);margin:0 0 20px;font-size:15px}
+.enq-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.enq label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--hero-muted);margin-bottom:6px}
+.enq .full{grid-column:1/-1}
+.enq input,.enq select,.enq textarea{width:100%;font:inherit;font-size:15px;color:var(--hero-fg);background:#0B1F38;border:1px solid #2B4A6E;border-radius:10px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.enq select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#A9BDD3 50%),linear-gradient(135deg,#A9BDD3 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.enq textarea{min-height:120px;resize:vertical}
+.enq input:focus,.enq select:focus,.enq textarea:focus{border-color:#3CCBEA;box-shadow:0 0 0 3px rgba(60,203,234,.2)}
+.enq .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
+.enq .note{font-size:13px;color:var(--hero-muted);margin:0;max-width:34em}
+.enq button[type=submit]{border:0;cursor:pointer;font:inherit;font-weight:600}
+.enq button[disabled]{opacity:.6;cursor:wait}
+.enq .msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:15px}
+.enq .msg.ok{background:rgba(37,211,102,.15);color:#B8F5CF}
+.enq .msg.err{background:rgba(255,99,99,.15);color:#FFC9C9}
+.hp{position:absolute!important;left:-9999px!important}
+@media (max-width:560px){.enq{padding:20px}.enq-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.wa-fab::before{animation:none}}
+
 /* ===== motion & tech layer ===== */
 .hero{position:relative;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;
@@ -364,6 +396,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="row"><div><small data-i="addr">Address</small><span class="v">No 19, Jalan NB 2 13/1, Taman NB 2, 81300 Johor Bahru, Johor</span></div></div>
       <div class="row"><div><small data-i="hire">Hire online</small><span class="v"><a href="https://www.fiverr.com/ares_battid" target="_blank" rel="noopener">Fiverr · @ares_battid</a></span></div></div>
     </div>
+    <form class="enq" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="enq">
+      <input type="hidden" name="form-name" value="enquiry">
+      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <h3 data-i="fm-h3">Send us an enquiry</h3>
+      <p class="sub" data-i="fm-sub">Tell us a little about what you need. We reply within one working day.</p>
+      <div class="enq-grid">
+        <div><label for="f-name" data-i="fm-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div><label for="f-company" data-i="fm-company">Company or organisation</label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div><label for="f-email" data-i="fm-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="f-phone" data-i="fm-phone">WhatsApp / phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="full"><label for="f-topic" data-i="fm-topic">What do you need?</label>
+          <select id="f-topic" name="topic">
+            <option value="Custom app or system" data-i="fm-o1">Custom app or system</option>
+            <option value="AI receptionist" data-i="fm-o2">AI receptionist</option>
+            <option value="Automation / AI for my data" data-i="fm-o3">Automation / AI for my data</option>
+            <option value="Company website" data-i="fm-o4">Company website</option>
+            <option value="White-label partnership (agency)" data-i="fm-o5">White-label partnership (agency)</option>
+            <option value="Something else" data-i="fm-o6">Something else</option>
+          </select></div>
+        <div class="full"><label for="f-msg" data-i="fm-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+      </div>
+      <div class="foot">
+        <p class="note" data-i="fm-note">We only use your details to reply to this enquiry.</p>
+        <button class="btn primary" type="submit" data-i="fm-send">Send enquiry</button>
+      </div>
+      <div class="msg" id="enq-msg" role="status" hidden></div>
+    </form>
   </div>
 </section>
 </main>
@@ -375,6 +434,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </footer>
 
+<a class="wa-fab" id="wa-fab" href="https://wa.me/60187729166?text=Hi%20BATTID%2C%20I%27d%20like%20to%20ask%20about%20your%20services." target="_blank" rel="noopener" aria-label="WhatsApp BATTID">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.6 6.6 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.8C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.3 16 26.3zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.4 3.4c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span data-i="fab">WhatsApp us</span>
+</a>
 <script>
 (function(){
   var zh={
@@ -417,6 +480,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     st4:"上线与维护",st4p:"用你自己的账号设置好，并持续维护。",
     "ct-eyebrow":"联络","ct-h2":"告诉我们你需要什么","ct-p":"发个信息说说你想要系统做什么，我们会在一个工作日内回复。",
     copy:"复制",addr:"地址",hire:"在线雇用",
+    fab:"WhatsApp 我们","fm-h3":"发送询价","fm-sub":"简单说说你需要什么，我们会在一个工作日内回复。",
+    "fm-name":"名字","fm-company":"公司或机构","fm-email":"电邮","fm-phone":"WhatsApp / 电话（选填）","fm-topic":"你需要什么？",
+    "fm-o1":"定制 App 或系统","fm-o2":"AI 客服","fm-o3":"自动化 / 企业数据 AI","fm-o4":"公司网站","fm-o5":"贴牌合作（代理公司）","fm-o6":"其他",
+    "fm-msg":"留言","fm-note":"你的资料只会用来回复这次询价。","fm-send":"发送",
     bzh:"博迪科技",foot:"© 2026 BATTID Technologies 博迪科技"
   };
   var en={}, cur="en", nodes=document.querySelectorAll("[data-i]");
@@ -439,6 +506,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     });
   });
 
+
+  // WhatsApp prefilled text per language
+  var fabEl=document.getElementById("wa-fab");
+  var waText={en:"Hi BATTID, I'd like to ask about your services.",zh:"你好 BATTID，我想了解你们的服务。"};
+  function setFab(l){ if(fabEl) fabEl.href="https://wa.me/60187729166?text="+encodeURIComponent(waText[l]||waText.en); }
+  setFab(cur);
+  document.getElementById("lang").addEventListener("click",function(){ setFab(cur); });
+  // enquiry form (Netlify Forms, sent in the background)
+  var form=document.getElementById("enq"), box=document.getElementById("enq-msg");
+  if(form){ form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var btn=form.querySelector("button[type=submit]"); btn.disabled=true;
+    var t=cur==="zh"
+      ? {ok:"谢谢！我们已收到你的询价，会在一个工作日内回复你。",err:"发送失败，请直接 WhatsApp 我们：+60 18-772 9166。"}
+      : {ok:"Thank you! We've received your enquiry and will reply within one working day.",err:"Sorry, that didn't send. Please WhatsApp us on +60 18-772 9166."};
+    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()})
+      .then(function(r){ if(!r.ok) throw 0; box.className="msg ok"; box.textContent=t.ok; box.hidden=false; form.reset(); })
+      .catch(function(){ box.className="msg err"; box.textContent=t.err; box.hidden=false; })
+      .then(function(){ btn.disabled=false; });
+  }); }
   // motion: scroll reveal + count-up
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!reduce && "IntersectionObserver" in window){
