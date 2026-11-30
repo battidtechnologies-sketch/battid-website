@@ -103,6 +103,7 @@ section{padding-block:80px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s;list-style:none;padding:0;margin:0}
 .steps li{border-top:3px solid var(--cyan);padding-top:18px;min-width:0}
 .steps li::before{counter-increment:s;content:"Step " counter(s);font-family:var(--mono);font-size:12px;color:var(--muted)}
+:lang(zh) .steps li::before{content:"第 " counter(s) " 步";font-family:var(--body)}
 .steps h3{font-size:20px;color:var(--ink);margin:8px 0}
 .steps p{margin:0;color:var(--muted);font-size:15px}
 
@@ -135,6 +136,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .phone{width:170px}
   .p1{left:0}.p2{left:auto;right:0}
   section{padding-block:56px}
+  .row{padding:18px}
+  .row span.v{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -249,7 +252,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </div>
     <div class="card">
       <div class="row"><div><small>WhatsApp / Phone</small><span class="v" id="v-phone">+60187729166</span></div><button class="copy" type="button" data-copy="v-phone" data-i="copy">Copy</button></div>
-      <div class="row"><div><small>Email</small><span class="v" id="v-mail">battid.technologies@gmail.com</span></div><button class="copy" type="button" data-copy="v-mail" data-i="copy">Copy</button></div>
+      <div class="row"><div><small>Email</small><span class="v" id="v-mail">battid.technologies@<wbr>gmail.com</span></div><button class="copy" type="button" data-copy="v-mail" data-i="copy">Copy</button></div>
       <div class="row"><div><small data-i="addr">Address</small><span class="v">No 19, Jalan NB 2 13/1, Taman NB 2, 81300 Johor Bahru, Johor</span></div></div>
       <div class="row"><div><small data-i="hire">Hire online</small><span class="v"><a href="https://www.fiverr.com/ares_battid" target="_blank" rel="noopener">Fiverr · @ares_battid</a></span></div></div>
     </div>
