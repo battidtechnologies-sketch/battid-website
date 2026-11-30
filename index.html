@@ -396,9 +396,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="row"><div><small data-i="addr">Address</small><span class="v">No 19, Jalan NB 2 13/1, Taman NB 2, 81300 Johor Bahru, Johor</span></div></div>
       <div class="row"><div><small data-i="hire">Hire online</small><span class="v"><a href="https://www.fiverr.com/ares_battid" target="_blank" rel="noopener">Fiverr · @ares_battid</a></span></div></div>
     </div>
-    <form class="enq" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="enq">
-      <input type="hidden" name="form-name" value="enquiry">
-      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <form class="enq" action="https://formspree.io/f/xrpqwkrp" method="POST" id="enq">
+      <input type="hidden" name="_subject" value="New enquiry from battidtechnologies.com.my">
+      <p class="hp"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <h3 data-i="fm-h3">Send us an enquiry</h3>
       <p class="sub" data-i="fm-sub">Tell us a little about what you need. We reply within one working day.</p>
       <div class="enq-grid">
@@ -513,7 +513,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   function setFab(l){ if(fabEl) fabEl.href="https://wa.me/60187729166?text="+encodeURIComponent(waText[l]||waText.en); }
   setFab(cur);
   document.getElementById("lang").addEventListener("click",function(){ setFab(cur); });
-  // enquiry form (Netlify Forms, sent in the background)
+  // enquiry form (Formspree, sent in the background)
   var form=document.getElementById("enq"), box=document.getElementById("enq-msg");
   if(form){ form.addEventListener("submit",function(e){
     e.preventDefault();
@@ -521,7 +521,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     var t=cur==="zh"
       ? {ok:"谢谢！我们已收到你的询价，会在一个工作日内回复你。",err:"发送失败，请直接 WhatsApp 我们：+60 18-772 9166。"}
       : {ok:"Thank you! We've received your enquiry and will reply within one working day.",err:"Sorry, that didn't send. Please WhatsApp us on +60 18-772 9166."};
-    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()})
+    fetch(form.action,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(form)})
       .then(function(r){ if(!r.ok) throw 0; box.className="msg ok"; box.textContent=t.ok; box.hidden=false; form.reset(); })
       .catch(function(){ box.className="msg err"; box.textContent=t.err; box.hidden=false; })
       .then(function(){ btn.disabled=false; });
