@@ -157,12 +157,58 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .row span.v{font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ===== motion & tech layer ===== */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background-image:linear-gradient(rgba(60,203,234,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(60,203,234,.08) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 70% 40%,#000 30%,transparent 75%);
+  animation:gridmove 18s linear infinite}
+@keyframes gridmove{to{background-position:48px 48px,48px 48px}}
+.orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.orb.o1{width:420px;height:420px;background:#1BB4D6;top:-120px;right:-80px;animation:drift1 16s ease-in-out infinite alternate}
+.orb.o2{width:360px;height:360px;background:#3B5BDB;bottom:-140px;right:28%;opacity:.35;animation:drift2 20s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(-80px,60px) scale(1.1)}}
+@keyframes drift2{to{transform:translate(90px,-50px) scale(.9)}}
+.hero h1 em{background:linear-gradient(90deg,#3CCBEA,#7DE3F5,#4C7DFF,#3CCBEA);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.eyebrow::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:10px;vertical-align:middle;box-shadow:0 0 0 0 rgba(60,203,234,.6);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(60,203,234,0)}100%{box-shadow:0 0 0 0 rgba(60,203,234,0)}}
+.phone{transition:transform .4s}
+.p1{animation:float1 7s ease-in-out infinite}
+.p2{animation:float2 8s ease-in-out infinite}
+@keyframes float1{50%{transform:translateY(-12px)}}
+@keyframes float2{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(4deg) translateY(10px)}}
+.phone::after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);background-size:250% 100%;animation:glint 6s ease-in-out infinite}
+@keyframes glint{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
+.btn{transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(27,180,214,.45)}
+.btn.ghost:hover,.btn.line:hover{transform:translateY(-2px)}
+.svc{position:relative;transition:transform .25s,box-shadow .25s}
+.svc::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#1BB4D6,#4C7DFF);transition:width .35s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(15,42,74,.12);z-index:1}
+.svc:hover::before{width:100%}
+.case,.founder{transition:box-shadow .3s,transform .3s}
+.case:hover,.founder:hover{box-shadow:0 24px 60px rgba(15,42,74,.10)}
+.feat li{transition:background .2s,transform .2s}
+.feat li:hover{transform:translateY(-2px)}
+.js-anim .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js-anim .reveal.in{opacity:1;transform:none}
+.contact{position:relative;overflow:hidden;isolation:isolate}
+.contact::before{content:"";position:absolute;z-index:-1;width:520px;height:520px;border-radius:50%;background:#1BB4D6;filter:blur(110px);opacity:.18;left:-160px;top:-200px}
+@media (prefers-reduced-motion:reduce){
+  .hero::before,.orb,.hero h1 em,.eyebrow::before,.p1,.p2,.phone::after{animation:none!important}
+  .js-anim .reveal{opacity:1;transform:none;transition:none}
+}
+
 </style>
 
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
 <header class="hero">
+  <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
   <div class="wrap">
     <nav>
       <a class="brand" href="#top" id="top"><img class="mark" src="logo.png" alt="" width="40" height="40"><span class="bname">BATTID Technologies<span class="bzh" data-i="bzh"></span></span></a>
@@ -392,6 +438,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,fallback); } else fallback();
     });
   });
+
+  // motion: scroll reveal + count-up
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!reduce && "IntersectionObserver" in window){
+    document.documentElement.classList.add("js-anim");
+    var groups = document.querySelectorAll("main .sec-head, .svc, .case, .steps li, .founder, .card, .line-h");
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    },{threshold:.12, rootMargin:"0px 0px -40px 0px"});
+    groups.forEach(function(el){
+      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.classList.add("reveal"); el.style.transitionDelay = Math.min(sib,5)*70 + "ms"; io.observe(el);
+      el.addEventListener("transitionend", function done(ev){ if(ev.propertyName!=="opacity"||!el.classList.contains("in")) return; el.removeEventListener("transitionend",done); el.classList.remove("reveal","in"); el.style.transitionDelay=""; });
+    });
+    document.querySelectorAll(".facts b").forEach(function(b){
+      var m = b.textContent.match(/^(\d+)(\D*)$/); if(!m) return;
+      var target=+m[1], suf=m[2], t0=null; b.textContent="0"+suf;
+      function step(t){ if(!t0) t0=t; var k=Math.min((t-t0)/1400,1); k=1-Math.pow(1-k,3);
+        b.textContent=Math.round(target*k)+suf; if(k<1) requestAnimationFrame(step); }
+      setTimeout(function(){ requestAnimationFrame(step); }, 300);
+    });
+  }
 })();
 </script>
 
