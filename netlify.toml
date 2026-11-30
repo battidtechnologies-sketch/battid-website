@@ -1,0 +1,4 @@
+# Only the files in public/ are published. Everything else in the repo
+# (tool folders, config, notes) stays private.
+[build]
+  publish = "public"
