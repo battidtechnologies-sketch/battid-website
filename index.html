@@ -114,6 +114,13 @@ section{padding-block:80px}
 .steps h3{font-size:20px;color:var(--ink);margin:8px 0}
 .steps p{margin:0;color:var(--muted);font-size:15px}
 
+.founder{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:40px}
+.founder>div{min-width:0}
+.founder img{display:block;width:100%;height:auto;border-radius:16px;background:#ECEFF3}
+.founder h3{font-size:28px;color:var(--ink);margin:0 0 4px}
+.founder .role{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 16px}
+.founder p{color:var(--muted);margin:0 0 14px}
+@media (max-width:860px){.founder{grid-template-columns:1fr;padding:24px}.founder img{max-width:240px}}
 .contact{background:var(--hero-bg);color:var(--hero-fg)}
 .contact .sec-head h2{color:var(--hero-fg)}
 .contact .sec-head p{color:var(--hero-muted)}
@@ -160,6 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <a href="#services" data-i="nav1">Services</a>
         <a href="#work" data-i="nav2">Work</a>
         <a href="#process" data-i="nav3">How we work</a>
+        <a href="#founder" data-i="nav5">About</a>
         <a href="#contact" data-i="nav4">Contact</a>
         <button class="lang" id="lang" type="button">中文</button>
       </div>
@@ -268,6 +276,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
+<section id="founder" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-i="fd-eyebrow">Founder</p>
+      <h2 data-i="fd-h2">The person who builds your system</h2></div>
+    </div>
+    <div class="founder">
+      <img src="founder.jpg" alt="Ares Sor, founder of BATTID Technologies" width="400" height="400" loading="lazy">
+      <div>
+        <h3>Ares Sor <span style="font-weight:600;color:var(--muted)">苏伟杰</span></h3>
+        <p class="role" data-i="fd-role">Founder &amp; Lead Developer · Johor Bahru</p>
+        <p data-i="fd-p1">I design and build every BATTID system myself, so you talk directly to the person writing your code, from the first meeting to launch and after.</p>
+        <p data-i="fd-p2">Before starting BATTID, I spent years handling IT and admin work for community organisations and public offices in Johor, and I still lead community groups today. That is where I saw how many hours go into spreadsheets, paper forms and WhatsApp threads, and why I build tools that give that time back.</p>
+        <a class="btn line" href="https://www.linkedin.com/in/ares-sor-battid/" target="_blank" rel="noopener" data-i="fd-cta">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap">
     <div class="sec-head">
@@ -295,7 +322,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <script>
 (function(){
   var zh={
-    nav1:"服务",nav2:"案例",nav3:"合作流程",nav4:"联络",
+    nav1:"服务",nav2:"案例",nav3:"合作流程",nav4:"联络",nav5:"关于",
+    "fd-eyebrow":"创办人","fd-h2":"亲手为你开发系统的人","fd-role":"创办人兼首席开发者 · 新山",
+    "fd-p1":"BATTID 的每一套系统都由我亲自设计和开发。从第一次见面到上线，再到之后的维护，你都是直接跟写代码的人沟通。",
+    "fd-p2":"创办 BATTID 之前，我多年为新山的社团和公共服务单位处理 IT 和行政工作，至今仍在领导社团。正是在那里，我看到大家花了多少时间在 Excel、纸本表格和 WhatsApp 群组上，所以我开发能把这些时间还给你的工具。",
+    "fd-cta":"在 LinkedIn 联系我",
     eyebrow:"软件工作室 · 马来西亚新山",
     h1:"用一套系统，取代你的<em>Excel、纸本表格和 WhatsApp 群组</em>",
     lede:"BATTID Technologies（博迪科技）为社团、学校、俱乐部、诊所和中小企业开发网页应用、会员系统和行政工具，也提供 24 小时回答顾客的 AI 客服。",
